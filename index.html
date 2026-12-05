@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jarvis: a voice AI chief of staff for your PC</title>
+<meta name="description" content="Jarvis is a voice assistant for Windows that answers out loud, sees your screen when you ask, and remembers your business. One-time $35." />
+<!--
+  Before publishing:
+  - Download link: GitHub release zackhirsi25-wq/jarvis-releases (works once published)
+  Checkout: Freemius product 47645, plan 83888 ("Lifetime", $35). Only the PUBLIC key is
+  on this page; the Freemius secret key must never be put here or in the app.
+-->
+<script src="https://checkout.freemius.com/js/v1/"></script>
+<style>
+  :root { --bg:#03070d; --glow:#0a1f2e; --panel:rgba(6,18,28,.8); --border:rgba(79,242,255,.18); --accent:#4ff2ff;
+    --text:#e6fbff; --muted:rgba(200,235,245,.62); --ok:#46f0a0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(circle at 50% 0,var(--glow),var(--bg) 70%) fixed; color:var(--text);
+    font:16px/1.6 'Segoe UI',system-ui,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { padding:72px 0 40px; text-align:center; }
+  h1 { font-size:clamp(32px,6vw,52px); line-height:1.1; margin:0 0 14px; letter-spacing:.02em; }
+  h1 span { color:var(--accent); }
+  h2 { font-size:26px; margin:0 0 18px; }
+  .sub { font-size:19px; color:var(--muted); max-width:640px; margin:0 auto 28px; }
+  .btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:10px; font-weight:700; text-decoration:none; font-size:17px; }
+  .btn.primary { background:var(--accent); color:var(--bg) !important; }
+  .btn.ghost { border:1px solid var(--border); color:var(--muted); cursor:not-allowed; }
+  .note { color:var(--muted); font-size:14px; margin-top:12px; }
+  section { padding:40px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px 22px; }
+  .card h3 { margin:0 0 6px; font-size:18px; color:var(--accent); }
+  .card p { margin:0; color:var(--muted); }
+  .steps { counter-reset:s; }
+  .steps .card h3::before { counter-increment:s; content:counter(s) ". "; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  td:first-child { color:var(--muted); width:34%; }
+  .small { font-size:14px; color:var(--muted); }
+  a { color:var(--accent); }
+  footer { padding:40px 0 60px; text-align:center; color:var(--muted); font-size:14px; }
+  .done { max-width:680px; margin:8px auto 0; text-align:left; border-color:var(--accent); }
+  .done h3 { font-size:24px; }
+  .install { padding-left:22px; margin:16px 0; }
+  .install li { margin:0 0 18px; color:var(--muted); }
+  .install li > b:first-child { display:block; color:var(--text); font-size:17px; margin-bottom:6px; }
+  .install .btn.primary { display:table; margin:4px 0 10px; }
+  #thanksKey { font-size:17px; color:var(--text); user-select:all; word-break:break-all; }
+  .btn.small { padding:6px 14px; font-size:14px; border:1px solid var(--accent); background:none; color:var(--accent); cursor:pointer; }
+  details { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px 18px; margin:0 0 10px; }
+  summary { cursor:pointer; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Your own <span>Jarvis</span>.<br>A voice chief of staff for your PC.</h1>
+    <p class="sub" id="pitch">Click the mic and ask. Jarvis answers out loud in a couple of seconds, looks at your screen when your question is about it, and remembers your business, tasks and spending.</p>
+    <div id="buyArea">
+      <div class="btns">
+        <button class="btn primary" id="purchase" type="button">Buy Jarvis for Windows · $35</button>
+        <span class="btn ghost" title="The Mac version isn't ready yet">Mac: coming soon</span>
+      </div>
+      <p class="note">One-time payment, one computer per license key. Secure checkout by Freemius, from anywhere. Your license key is emailed to you right after payment.</p>
+      <p class="note"><a href="#" id="alreadyBought">Already bought Jarvis? Get your key and download here</a> (no need to pay again).</p>
+    </div>
+    <div class="card done" id="thanks" hidden role="region" aria-labelledby="thanksTitle">
+      <h3 id="thanksTitle">Thank you! You own Jarvis.</h3>
+      <p id="thanksLead">Your payment went through. Here's everything you need. Nothing more to pay.</p>
+      <ol class="install">
+        <li>
+          <b>Your license key</b>
+          <span id="keyRow" hidden><code id="thanksKey"></code> <button class="btn small" id="copyKey" type="button">Copy</button></span>
+          <span id="keyEmail">Freemius has emailed it to you: look for the purchase confirmation email from Freemius (check spam too). You can also see it any time in your <a href="https://customers.freemius.com/" target="_blank" rel="noopener">Freemius customer account</a>.</span>
+        </li>
+        <li><b>Download and install</b><a class="btn primary" href="https://github.com/zackhirsi25-wq/jarvis-releases/releases/latest/download/JarvisSetup.exe">Download for Windows</a>
+          Run <code>JarvisSetup.exe</code>. If Windows says "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li><b>Paste your key</b>Jarvis opens a setup screen. Paste the key, then follow the steps to add your Claude and Fish Audio keys (about 5 minutes).</li>
+      </ol>
+      <p class="small">Lost your key or need the download again later? Come back to this page and click "Already bought", or sign in at <a href="https://customers.freemius.com/" target="_blank" rel="noopener">customers.freemius.com</a> with the email you paid with (use "Never received your password?" the first time). <a href="#" id="buyAnother">Buy another license</a></p>
+    </div>
+  </header>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Talk, it talks back</h3><p>Push-to-talk: click the mic (or press Space), say one sentence, hear the answer. The mic switches itself off after each question, so it never listens in the background.</p></div>
+      <div class="card"><h3>Sees your screen, when you ask</h3><p>"What does this error say?" "Which of these should I buy?" Jarvis takes one screenshot for that question, answers, and discards it.</p></div>
+      <div class="card"><h3>Remembers your business</h3><p>Tell it your business once at setup. It remembers facts you share, keeps a task list, and tracks money in and out when you mention it.</p></div>
+      <div class="card"><h3>Straight answers</h3><p>Built to be a chief of staff: short, direct, and it asks before doing anything with your money or sending anything for you.</p></div>
+      <div class="card"><h3>Optional extras</h3><p>Gmail and Google Calendar (advanced: needs your own Google Cloud setup, about 15 minutes; guide included). With Gmail connected, Jarvis can also text you about urgent email through your own Twilio account.</p></div>
+      <div class="card"><h3>Private by design</h3><p>Runs on your PC. Your keys and memory stay on your computer. Your conversations go only to Claude and Fish Audio, on your own accounts, never to us.</p></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2>Pay, install, add your keys</h2>
+    <div class="grid">
+      <div class="card"><h3>Pay</h3><p>$35 once, through Freemius's secure checkout. Your license key and the Windows download appear as soon as payment goes through, and the key is emailed to you.</p></div>
+      <div class="card"><h3>Install</h3><p>Run the installer: no Python, no terminal, no admin password. If Windows shows "Windows protected your PC", click More info, then Run anyway.</p></div>
+      <div class="card"><h3>Add your keys</h3><p>A setup screen walks you through it: paste your license key, then your Claude and Fish Audio keys (with links to get them). Each is tested on the spot. About 5 minutes.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you need</h2>
+    <table>
+      <tr><td>Computer</td><td>Windows 10 or 11, 64-bit, with about 2 GB of free disk space. 8 GB of memory recommended; on a busy or smaller PC, setup suggests Lite mode, which uses less.</td></tr>
+      <tr><td>Microphone and speakers</td><td>Any headset, webcam mic or laptop mic. You can also just type.</td></tr>
+      <tr><td>Internet</td><td>Needed for answers and the voice.</td></tr>
+      <tr><td>Claude account (Anthropic)</td><td>Jarvis's brain. You create a key at console.anthropic.com and add credit; you pay Anthropic directly.</td></tr>
+      <tr><td>Fish Audio account</td><td>Jarvis's voice. You create a key at fish.audio and add credit; you pay Fish Audio directly.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>What it costs to run</h2>
+    <div class="card">
+      <p>Jarvis uses your own Claude and Fish Audio accounts, so you pay them for what you use, not a subscription to us. At about <b>30 questions a day</b>, a typical month is roughly:</p>
+      <table style="margin-top:10px">
+        <tr><td>Claude</td><td>About $8 to $15. Each answer costs 1 to 2 cents; quick small talk uses a cheaper model.</td></tr>
+        <tr><td>Fish Audio voice</td><td>About $3 to $5 ($15 per million characters spoken; a typical spoken answer is a few hundred characters).</td></tr>
+        <tr><td>Total</td><td><b>About $10 to $20 a month</b> at that pace. Ask less, pay less. Both use prepaid credit, so unless you turn on auto-reload you never spend more than you added.</td></tr>
+      </table>
+      <p class="small" style="margin-top:10px">Estimates from Anthropic's and Fish Audio's published prices in December 2026. Questions about your screen, and connected Gmail (checked every few minutes), cost a little more.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <details><summary>How many computers can I use it on?</summary><p>One computer per license key. Getting a new computer? Click "Move to a new computer" in Jarvis's Settings on the old one, then enter your key on the new one.</p></details>
+    <details><summary>I already bought it. Where are my key and download?</summary><p>Your key is in the purchase confirmation email from Freemius, and the download link is too. You can also sign in at <a href="https://customers.freemius.com/" target="_blank" rel="noopener">customers.freemius.com</a> with the email you paid with to see your key and downloads at any time, or <a href="#" onclick="document.getElementById('alreadyBought').click();return false">open your download here</a>. You never need to pay twice.</p></details>
+    <details><summary>Is there a Mac version?</summary><p>Not yet. Windows only for now.</p></details>
+    <details><summary>Does it get updates?</summary><p>Yes. Jarvis tells you when a new version is out, and one click installs it. Your keys, memory and settings are kept.</p></details>
+    <details><summary>Can it post to my social media or browse the web for me?</summary><p>No, not in this version. We'd rather say so than oversell it.</p></details>
+    <details><summary>Refunds?</summary><p>Yes: a full refund within 7 days of purchase. Your license key stops working once refunded.</p></details>
+    <details><summary>How do I uninstall it?</summary><p>Windows Settings, Apps, Jarvis, Uninstall. It removes Jarvis and everything it stored on your computer.</p></details>
+  </section>
+
+  <footer>
+    Questions: <a href="mailto:zackhirsi25@gmail.com">zackhirsi25@gmail.com</a> · Payments handled by Freemius.<br>
+    Claude is a trademark of Anthropic. Fish Audio is a trademark of its owner. Jarvis is an independent product.
+  </footer>
+</div>
+<script>
+  // Freemius checkout (public key only). After payment: close the checkout and show the key + download.
+  const handler = new FS.Checkout({ product_id: '47645', plan_id: '83888', public_key: 'pk_99940aea1fa61dcb3e06b7d2ae074' });
+  const $ = (id) => document.getElementById(id);
+  const SAVED = 'jarvis-purchase';  // this browser only: remembers a purchase so a return visit isn't asked to pay
+  window.lastCheckout = {};  // the raw Freemius replies, kept in this page only (for troubleshooting)
+
+  function findKey(o, parent) {  // Freemius doesn't document a key field in its reply; use one if it's there
+    if (!o || typeof o !== 'object') return '';
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string' && v.length >= 20 && (k === 'license_key' || (k === 'key' && parent === 'license'))) return v;
+      const inner = findKey(v, k);
+      if (inner) return inner;
+    }
+    return '';
+  }
+
+  function showOwned(key, justBought) {
+    if (key) { $('thanksKey').textContent = key; $('keyRow').hidden = false; $('keyEmail').hidden = true; }
+    $('thanksTitle').textContent = justBought ? 'Thank you! You own Jarvis.' : 'Your Jarvis download and key';
+    $('thanksLead').textContent = justBought ? "Your payment went through. Here's everything you need. Nothing more to pay."
+      : "You've already bought Jarvis, so there's nothing to pay. Download it again and use the same key.";
+    $('buyArea').hidden = true; $('pitch').hidden = true;
+    $('thanks').hidden = false;
+    $('thanks').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function purchased(which) {
+    return (response) => {
+      window.lastCheckout[which] = response;
+      try { handler.close(); } catch (e) {}  // otherwise the checkout stays on top and resets to a new $35 order
+      const key = findKey(response) || (JSON.parse(localStorage.getItem(SAVED) || '{}').key || '');
+      try { localStorage.setItem(SAVED, JSON.stringify({ at: Date.now(), key })); } catch (e) {}
+      showOwned(key, true);
+    };
+  }
+
+  $('purchase').addEventListener('click', (e) => {
+    e.preventDefault();
+    handler.open({ name: 'Jarvis', licenses: 1, purchaseCompleted: purchased('purchaseCompleted'), success: purchased('success') });
+  });
+  $('alreadyBought').addEventListener('click', (e) => { e.preventDefault(); showOwned('', false); });
+  $('buyAnother').addEventListener('click', (e) => {
+    e.preventDefault(); $('thanks').hidden = true; $('buyArea').hidden = false; $('pitch').hidden = false; $('purchase').focus();
+  });
+  $('copyKey').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('thanksKey').textContent); $('copyKey').textContent = 'Copied'; }
+    catch (e) { getSelection().selectAllChildren($('thanksKey')); $('copyKey').textContent = 'Press Ctrl+C'; }
+  });
+  try {  // a returning buyer in this browser sees their download, not the buy button
+    const saved = JSON.parse(localStorage.getItem(SAVED) || 'null');
+    if (saved) showOwned(saved.key || '', false);
+  } catch (e) {}
+</script>
+</body>
+</html>
